@@ -1,10 +1,19 @@
-import React, { useState } from "react";
-import { mealPlans } from "../app/data/data"; // adjust path
+import React from "react";
+import { mealPlans } from "../app/data/data";
 
-const MealCards: React.FC = () => {
-  const [selectedMeals, setSelectedMeals] = useState<number[]>([]);
-  const [numPeople, setNumPeople] = useState<number>(0);
+interface MealCardsProps {
+  selectedMeals: number[];
+  setSelectedMeals: React.Dispatch<React.SetStateAction<number[]>>;
+  numPeople: number;
+  setNumPeople: React.Dispatch<React.SetStateAction<number>>;
+}
 
+const MealCards: React.FC<MealCardsProps> = ({
+  selectedMeals,
+  setSelectedMeals,
+  numPeople,
+  setNumPeople,
+}) => {
   const handleMealToggle = (id: number) => {
     setSelectedMeals((prev) =>
       prev.includes(id) ? prev.filter((mealId) => mealId !== id) : [...prev, id]
@@ -43,19 +52,19 @@ const MealCards: React.FC = () => {
         {mealPlans.map((meal) => (
           <div
             key={meal.id}
-            className="text-black bg-white backdrop-blur-md border border-white/20 rounded-xl p-4 w-40 flex flex-col items-center"
+            className="text-black bg-white border border-white/20 rounded-xl p-4 w-40 flex flex-col items-center shadow-md hover:scale-105 transition-transform"
           >
             <input
               type="checkbox"
               id={`meal-${meal.id}`}
               checked={selectedMeals.includes(meal.id)}
               onChange={() => handleMealToggle(meal.id)}
-              className="w-5 h-5 mb-2 accent-blue-500"
+              className="w-5 h-5 mb-2 accent-blue-600"
             />
             <label htmlFor={`meal-${meal.id}`} className="font-semibold">
               {meal.type}
             </label>
-            <p className="text-yellow-300 font-bold">${meal.price}</p>
+            <p className="text-blue-700 font-bold">${meal.price}</p>
             <p className="text-xs mt-1 opacity-80">per person</p>
           </div>
         ))}

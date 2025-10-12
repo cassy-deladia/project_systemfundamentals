@@ -12,6 +12,11 @@ const LandingPage: React.FC = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [activeSection, setActiveSection] = useState<"rooms" | "addons" | "meals">("rooms");
 
+    const [roomQuantities, setRoomQuantities] = useState<{ [key: number]: number }>({});
+    const [addonQuantities, setAddonQuantities] = useState<{ [key: number]: number }>({});
+    const [selectedMeals, setSelectedMeals] = useState<number[]>([]);
+    const [numPeople, setNumPeople] = useState<number>(0);
+
   return (
     <div
       className="flex flex-col items-center justify-center min-h-screen bg-cover bg-center text-white"
@@ -53,9 +58,26 @@ const LandingPage: React.FC = () => {
 
           {/* Scrollable content area */}
           <div className="flex-1 overflow-y-auto p-6">
-            {activeSection === "rooms" && <Cards />}
-            {activeSection === "addons" && <AddOnCards />}
-            {activeSection === "meals" && <MealCards />}
+            {activeSection === "rooms" && (
+                <Cards
+                  quantities={roomQuantities}
+                  setQuantities={setRoomQuantities}
+                />
+              )}
+              {activeSection === "addons" && (
+                <AddOnCards
+                  quantities={addonQuantities}
+                  setQuantities={setAddonQuantities}
+                />
+              )}
+              {activeSection === "meals" && (
+                <MealCards
+                  selectedMeals={selectedMeals}
+                  setSelectedMeals={setSelectedMeals}
+                  numPeople={numPeople}
+                  setNumPeople={setNumPeople}
+                />
+              )}
           </div>
         </div>
         )}
