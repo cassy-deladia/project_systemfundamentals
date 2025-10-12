@@ -1,21 +1,22 @@
 'use client';
 
-import React, {useState} from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/NavBar";
 import Cards from "@/components/Cards";
 import AddOnCards from "@/components/AddonCards";
 import MealCards from "@/components/MealCards";
-
-import { rooms, addons, mealPlans } from "../app/data/data"; //
+import ShowDetails from "@/components/ShowDetails";
 
 const LandingPage: React.FC = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [activeSection, setActiveSection] = useState<"rooms" | "addons" | "meals">("rooms");
+  const [showDetails, setShowDetails] = useState(false);
 
-    const [roomQuantities, setRoomQuantities] = useState<{ [key: number]: number }>({});
-    const [addonQuantities, setAddonQuantities] = useState<{ [key: number]: number }>({});
-    const [selectedMeals, setSelectedMeals] = useState<number[]>([]);
-    const [numPeople, setNumPeople] = useState<number>(0);
+  // --- Stored selections ---
+  const [roomQuantities, setRoomQuantities] = useState<{ [key: number]: number }>({});
+  const [addonQuantities, setAddonQuantities] = useState<{ [key: number]: number }>({});
+  const [selectedMeals, setSelectedMeals] = useState<number[]>([]);
+  const [numPeople, setNumPeople] = useState<number>(0);
 
   return (
     <div
@@ -39,26 +40,27 @@ const LandingPage: React.FC = () => {
           </h2>
 
           <button
-          onClick={() => setShowPopup(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full transition">
-          Get Started
-        </button>
+            onClick={() => setShowPopup(true)}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full transition"
+          >
+            Get Started
+          </button>
         </div>
 
-      {/* Popup Overlay */}
-      {showPopup && (
-        <div className="fixed inset-0 bg-white/70 bg-opacity-10 flex flex-col z-20 backdrop-blur-md">
-          {/* Navbar */}
-          <Navbar
-            onShowDetails={() => setShowPopup(false)}
-            onShowVenue={() => setActiveSection("rooms")}
-            onShowAddOns={() => setActiveSection("addons")}
-            onShowMeals={() => setActiveSection("meals")}
-          />
+        {/* Popup Overlay (Main App UI) */}
+        {showPopup && (
+          <div className="fixed inset-0 bg-white/70 bg-opacity-10 flex flex-col z-20 backdrop-blur-md">
+            {/* Navbar */}
+            <Navbar
+              onShowDetails={() => setShowDetails(true)}
+              onShowVenue={() => setActiveSection("rooms")}
+              onShowAddOns={() => setActiveSection("addons")}
+              onShowMeals={() => setActiveSection("meals")}
+            />
 
-          {/* Scrollable content area */}
-          <div className="flex-1 overflow-y-auto p-6">
-            {activeSection === "rooms" && (
+            {/* Scrollable content area */}
+            <div className="flex-1 overflow-y-auto p-6">
+              {activeSection === "rooms" && (
                 <Cards
                   quantities={roomQuantities}
                   setQuantities={setRoomQuantities}
@@ -78,20 +80,34 @@ const LandingPage: React.FC = () => {
                   setNumPeople={setNumPeople}
                 />
               )}
+            </div>
           </div>
-        </div>
         )}
+
+        {/* ShowDetails Popup */}
+        {showDetails && (
+          <ShowDetails
+            roomQuantities={roomQuantities}
+            addonQuantities={addonQuantities}
+            selectedMeals={selectedMeals}
+            numPeople={numPeople}
+            onClose={() => setShowDetails(false)}
+          />
+        )}
+
         {/* Right column */}
         <div className="md:w-1/2 flex justify-center">
           <p className="text-lg md:text-xl mb-8">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum excepturi perferendis autem provident. Assumenda ea nostrum ad ut? Numquam consequuntur voluptates sequi cupiditate dolore quisquam eum aspernatur, labore mollitia neque.
-
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Delectus consectetur culpa libero reprehenderit quod eligendi, ratione eius voluptatum fugit dignissimos vitae eveniet omnis quos, aperiam necessitatibus assumenda magnam. Eveniet, placeat.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum excepturi perferendis autem provident. 
+            Assumenda ea nostrum ad ut? Numquam consequuntur voluptates sequi cupiditate dolore quisquam eum aspernatur, 
+            labore mollitia neque. Lorem ipsum dolor, sit amet consectetur adipisicing elit. 
+            Delectus consectetur culpa libero reprehenderit quod eligendi, ratione eius voluptatum fugit dignissimos 
+            vitae eveniet omnis quos, aperiam necessitatibus assumenda magnam. Eveniet, placeat.
           </p>
         </div>
       </div>
     </div>
   );
-};    
+};
 
-export default LandingPage; 
+export default LandingPage;
