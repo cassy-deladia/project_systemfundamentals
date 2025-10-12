@@ -31,20 +31,22 @@ const LandingPage: React.FC = () => {
       {/* Content container */}
       <div className="relative z-10 flex flex-col md:flex-row items-center justify-between w-11/12 md:w-4/5 max-w-6xl gap-10 px-4 text-center md:text-left">
         {/* Left column */}
-        <div className="md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold">
+        <div className="md:w-1/2 flex flex-col justify-center items-center md:items-center text-center md:text-left space-y-4">
+          <h1 className="text-center text-4xl md:text-5xl font-bold">
             Conference Expense Planner
           </h1>
           <h2 className="text-sm md:text-xl">
             Plan Your Perfect Event with Ease
           </h2>
 
-          <button
+          <div className="flex-col justify-center items-center ">
+            <button
             onClick={() => setShowPopup(true)}
             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full transition"
           >
             Get Started
           </button>
+          </div>
         </div>
 
         {/* Popup Overlay (Main App UI) */}
@@ -111,3 +113,4 @@ const LandingPage: React.FC = () => {
 };
 
 export default LandingPage;
+
