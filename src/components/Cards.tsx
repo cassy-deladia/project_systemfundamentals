@@ -20,7 +20,7 @@ const Cards: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center justify-center text-white">
-      <h2 className="text-3xl font-bold mb-6">Venue Room Selection</h2>
+      <h2 className="text-3xl font-bold text-center bg-blue-900 w-full py-3 rounded-md">Venue Room Selection</h2>
 
       {/* Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">

@@ -2,9 +2,12 @@ import React from "react";
 
 interface NavbarProps {
   onShowDetails?: () => void;
+  onShowVenue?: () => void;
+  onShowAddOns?: () => void;
+  onShowMeals?: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onShowDetails }) => {
+const Navbar: React.FC<NavbarProps> = ({ onShowDetails, onShowVenue, onShowMeals, onShowAddOns }) => {
   return (
     <nav className="w-full bg-blue-900 text-white flex items-center justify-between px-8 py-4 shadow-md">
       {/* Left: App Name / User */}
@@ -13,10 +16,25 @@ const Navbar: React.FC<NavbarProps> = ({ onShowDetails }) => {
       </div>
 
       {/* Middle: Navigation Links */}
-      <div className="flex space-x-8 text-sm md:text-base font-medium">
-        <button className="hover:text-yellow-400 transition">Venue</button>
-        <button className="hover:text-yellow-400 transition">Add-ons</button>
-        <button className="hover:text-yellow-400 transition">Meals</button>
+      <div className="flex space-x-8 text-sm md:text-base font-medium md:space-x-50">
+        <button
+          className="hover:text-yellow-400 transition"
+          onClick={onShowVenue}
+        >
+          Venue
+        </button>
+        <button
+          className="hover:text-yellow-400 transition"
+          onClick={onShowAddOns}
+        >
+          Add-ons
+        </button>
+        <button
+          className="hover:text-yellow-400 transition"
+          onClick={onShowMeals}
+        >
+          Meals
+        </button>
       </div>
 
       {/* Right: Show Details Button */}

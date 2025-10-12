@@ -3,9 +3,14 @@
 import React, {useState} from "react";
 import Navbar from "@/components/NavBar";
 import Cards from "@/components/Cards";
+import AddOnCards from "@/components/AddonCards";
+import MealCards from "@/components/MealCards";
+
+import { rooms, addons, mealPlans } from "../app/data/data"; //
 
 const LandingPage: React.FC = () => {
   const [showPopup, setShowPopup] = useState(false);
+  const [activeSection, setActiveSection] = useState<"rooms" | "addons" | "meals">("rooms");
 
   return (
     <div
@@ -35,18 +40,23 @@ const LandingPage: React.FC = () => {
         </button>
         </div>
 
-        {/* Popup Overlay */}
+      {/* Popup Overlay */}
       {showPopup && (
-        <div className="fixed inset-0 bg-white/80 backdrop-blur-md flex flex-col z-50">
-          {/* Navbar at top */}
-          <Navbar />
+        <div className="fixed inset-0 bg-white/70 bg-opacity-10 flex flex-col z-20 backdrop-blur-md">
+          {/* Navbar */}
+          <Navbar
+            onShowDetails={() => setShowPopup(false)}
+            onShowVenue={() => setActiveSection("rooms")}
+            onShowAddOns={() => setActiveSection("addons")}
+            onShowMeals={() => setActiveSection("meals")}
+          />
 
-          {/* Scrollable content below */}
+          {/* Scrollable content area */}
           <div className="flex-1 overflow-y-auto p-6">
-            {/* RoomCards */}
-            <Cards/>
+            {activeSection === "rooms" && <Cards />}
+            {activeSection === "addons" && <AddOnCards />}
+            {activeSection === "meals" && <MealCards />}
           </div>
-
         </div>
         )}
         {/* Right column */}
