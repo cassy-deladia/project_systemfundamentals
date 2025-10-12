@@ -98,14 +98,17 @@ const LandingPage: React.FC = () => {
         )}
 
         {/* Right column */}
-        <div className="md:w-1/2 flex justify-center">
+        <div className="flex-col md:w-1/2 flex justify-center">
           <p className="text-lg md:text-xl mb-8">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum excepturi perferendis autem provident. 
             Assumenda ea nostrum ad ut? Numquam consequuntur voluptates sequi cupiditate dolore quisquam eum aspernatur, 
-            labore mollitia neque. Lorem ipsum dolor, sit amet consectetur adipisicing elit. 
-            Delectus consectetur culpa libero reprehenderit quod eligendi, ratione eius voluptatum fugit dignissimos 
-            vitae eveniet omnis quos, aperiam necessitatibus assumenda magnam. Eveniet, placeat.
+            labore mollitia neque.
           </p>
+          <div>
+            <p className="text-lg md:text-xl mb-8">Lorem ipsum dolor, sit amet consectetur adipisicing elit. 
+            Delectus consectetur culpa libero reprehenderit quod eligendi, ratione eius voluptatum fugit dignissimos 
+            vitae eveniet omnis quos, aperiam necessitatibus assumenda magnam. Eveniet, placeat.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -113,4 +116,5 @@ const LandingPage: React.FC = () => {
 };
 
 export default LandingPage;
+
 
