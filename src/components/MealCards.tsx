@@ -34,7 +34,7 @@ const MealCards: React.FC<MealCardsProps> = ({
 
       {/* Number of People input */}
       <div className="flex items-center space-x-3 text-lg">
-        <label htmlFor="numPeople" className="font-semibold">
+        <label htmlFor="numPeople" className="font-semibold text-black">
           Number of People:
         </label>
         <input
@@ -43,7 +43,7 @@ const MealCards: React.FC<MealCardsProps> = ({
           min={0}
           value={numPeople}
           onChange={(e) => setNumPeople(Number(e.target.value))}
-          className="text-black px-3 py-1 rounded-md border border-gray-300 w-24 text-center"
+          className="text-black px-3 py-1 rounded-md border border-gray-300 w-24 text-center bg-white"
         />
       </div>
 
@@ -52,7 +52,7 @@ const MealCards: React.FC<MealCardsProps> = ({
         {mealPlans.map((meal) => (
           <div
             key={meal.id}
-            className="text-black bg-white border border-white/20 rounded-xl p-4 w-40 flex flex-col items-center shadow-md hover:scale-105 transition-transform"
+            className="text-black bg-white border border-white/20 rounded-xl p-4 w-40 flex flex-col items-center shadow-md transition-transform"
           >
             <input
               type="checkbox"
